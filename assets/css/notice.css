@@ -1,0 +1,16 @@
+.wc-ship-today-notice {
+  background: #fff3b0;
+  border: 2px solid #f2c94c;
+  color: #111;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  line-height: 1.2;
+}
+
+.wc-ship-today-notice .wc-ship-today-countdown {
+  font-weight: 800;
+}
