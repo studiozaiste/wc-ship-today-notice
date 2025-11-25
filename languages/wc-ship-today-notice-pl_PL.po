@@ -1,0 +1,265 @@
+# Polish translation for WooCommerce Ship Today Notice
+# Copyright (C) 2024 MS-M.pl, Studio Zaiste
+# This file is distributed under the same license as the plugin.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: WC Ship Today Notice 1.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2024-01-01 00:00+0000\n"
+"PO-Revision-Date: 2024-01-01 00:00+0000\n"
+"Last-Translator: MS-M.pl\n"
+"Language-Team: Polish\n"
+"Language: pl_PL\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: wc-ship-today-notice.php
+msgid "Ship Today Notice"
+msgstr "Powiadomienie o wysyłce dziś"
+
+#: wc-ship-today-notice.php
+msgid "Main settings"
+msgstr "Ustawienia główne"
+
+#: wc-ship-today-notice.php
+msgid "Delivery weekdays & cutoff times"
+msgstr "Dni wysyłki i godziny graniczne"
+
+#: wc-ship-today-notice.php
+msgid "Excluded dates"
+msgstr "Wykluczone daty"
+
+#: wc-ship-today-notice.php
+msgid "Widget visibility"
+msgstr "Widoczność widgetu"
+
+#: wc-ship-today-notice.php
+msgid "Display widget"
+msgstr "Wyświetlaj widget"
+
+#: wc-ship-today-notice.php
+msgid "Public holidays API"
+msgstr "API świąt publicznych"
+
+#: wc-ship-today-notice.php
+msgid "Country ISO code"
+msgstr "Kod ISO kraju"
+
+#: wc-ship-today-notice.php
+msgid "Language ISO code"
+msgstr "Kod ISO języka"
+
+#: wc-ship-today-notice.php
+msgid "Fetched holidays"
+msgstr "Pobrane święta"
+
+#: wc-ship-today-notice.php
+msgid "Frontend texts"
+msgstr "Teksty frontendowe"
+
+#: wc-ship-today-notice.php
+msgid "Text before cutoff"
+msgstr "Tekst przed godziną graniczną"
+
+#: wc-ship-today-notice.php
+msgid "Text after cutoff"
+msgstr "Tekst po godzinie granicznej"
+
+#: wc-ship-today-notice.php
+msgid "Text when not a shipping day"
+msgstr "Tekst w dzień bez wysyłki"
+
+#: wc-ship-today-notice.php
+msgid "Shortcode"
+msgstr "Shortcode"
+
+#: wc-ship-today-notice.php
+msgid "Use this shortcode to display the widget:"
+msgstr "Użyj tego shortcode, aby wyświetlić widget:"
+
+#: wc-ship-today-notice.php
+msgid "Place it on product pages, cart, sidebar, or anywhere you want to show the shipping countdown."
+msgstr "Umieść go na stronach produktów, w koszyku, sidebarze lub gdziekolwiek chcesz pokazać odliczanie do wysyłki."
+
+#: wc-ship-today-notice.php
+msgid "Public holidays are fetched from %s. Configure your country and language below."
+msgstr "Święta publiczne są pobierane z %s. Skonfiguruj swój kraj i język poniżej."
+
+#: wc-ship-today-notice.php
+msgid "Monday"
+msgstr "Poniedziałek"
+
+#: wc-ship-today-notice.php
+msgid "Tuesday"
+msgstr "Wtorek"
+
+#: wc-ship-today-notice.php
+msgid "Wednesday"
+msgstr "Środa"
+
+#: wc-ship-today-notice.php
+msgid "Thursday"
+msgstr "Czwartek"
+
+#: wc-ship-today-notice.php
+msgid "Friday"
+msgstr "Piątek"
+
+#: wc-ship-today-notice.php
+msgid "Saturday"
+msgstr "Sobota"
+
+#: wc-ship-today-notice.php
+msgid "Sunday"
+msgstr "Niedziela"
+
+#: wc-ship-today-notice.php
+msgid "Day"
+msgstr "Dzień"
+
+#: wc-ship-today-notice.php
+msgid "Shipping"
+msgstr "Wysyłka"
+
+#: wc-ship-today-notice.php
+msgid "Cutoff time"
+msgstr "Godzina graniczna"
+
+#: wc-ship-today-notice.php
+msgid "Set different cutoff times for each day. Orders placed after the cutoff time will be shipped the next business day."
+msgstr "Ustaw różne godziny graniczne dla każdego dnia. Zamówienia złożone po godzinie granicznej zostaną wysłane następnego dnia roboczego."
+
+#: wc-ship-today-notice.php
+msgid "Enter dates in dd-mm-yyyy format, one per line or comma-separated. These dates are excluded even if they are weekdays."
+msgstr "Wprowadź daty w formacie dd-mm-rrrr, jedna na linię lub oddzielone przecinkami. Te daty są wykluczone nawet jeśli są dniami roboczymi."
+
+#: wc-ship-today-notice.php
+msgid "Two-letter ISO 3166-1 country code. Examples: PL (Poland), DE (Germany), CZ (Czech Republic), FR (France), GB (United Kingdom)."
+msgstr "Dwuliterowy kod kraju ISO 3166-1. Przykłady: PL (Polska), DE (Niemcy), CZ (Czechy), FR (Francja), GB (Wielka Brytania)."
+
+#: wc-ship-today-notice.php
+msgid "See supported countries"
+msgstr "Zobacz obsługiwane kraje"
+
+#: wc-ship-today-notice.php
+msgid "Two-letter ISO 639-1 language code for holiday names. Examples: PL (Polish), DE (German), EN (English), FR (French)."
+msgstr "Dwuliterowy kod języka ISO 639-1 dla nazw świąt. Przykłady: PL (polski), DE (niemiecki), EN (angielski), FR (francuski)."
+
+#: wc-ship-today-notice.php
+msgid "No holidays found. Click \"Fetch holidays now\" at the bottom of this page."
+msgstr "Nie znaleziono świąt. Kliknij \"Pobierz święta teraz\" na dole tej strony."
+
+#: wc-ship-today-notice.php
+msgid "Block"
+msgstr "Blokuj"
+
+#: wc-ship-today-notice.php
+msgid "Date"
+msgstr "Data"
+
+#: wc-ship-today-notice.php
+msgid "Holiday name"
+msgstr "Nazwa święta"
+
+#: wc-ship-today-notice.php
+msgid "Check to IGNORE this holiday (shipping will be available)"
+msgstr "Zaznacz, aby ZIGNOROWAĆ to święto (wysyłka będzie dostępna)"
+
+#: wc-ship-today-notice.php
+msgid "Check holidays to IGNORE them (shipping will be available on these days). Unchecked holidays block shipping."
+msgstr "Zaznacz święta, aby je ZIGNOROWAĆ (wysyłka będzie dostępna w te dni). Niezaznaczone święta blokują wysyłkę."
+
+#: wc-ship-today-notice.php
+msgid "Always visible"
+msgstr "Zawsze widoczny"
+
+#: wc-ship-today-notice.php
+msgid "Only before cutoff time (hide after cutoff)"
+msgstr "Tylko przed godziną graniczną (ukryj po cutoff)"
+
+#: wc-ship-today-notice.php
+msgid "Only"
+msgstr "Tylko"
+
+#: wc-ship-today-notice.php
+msgid "hour(s) before cutoff"
+msgstr "godzin(y) przed cutoff"
+
+#: wc-ship-today-notice.php
+msgid "Control when the widget is displayed to customers."
+msgstr "Kontroluj, kiedy widget jest wyświetlany klientom."
+
+#: wc-ship-today-notice.php
+msgid "Available token: {countdown}"
+msgstr "Dostępny token: {countdown}"
+
+#: wc-ship-today-notice.php
+msgid "Show this message after cutoff time"
+msgstr "Pokaż tę wiadomość po godzinie granicznej"
+
+#: wc-ship-today-notice.php
+msgid "If disabled, the widget will be hidden after cutoff time."
+msgstr "Jeśli wyłączone, widget będzie ukryty po godzinie granicznej."
+
+#: wc-ship-today-notice.php
+msgid "Show this message on non-shipping days"
+msgstr "Pokaż tę wiadomość w dni bez wysyłki"
+
+#: wc-ship-today-notice.php
+msgid "If disabled, the widget will be hidden on weekends, holidays, and excluded dates."
+msgstr "Jeśli wyłączone, widget będzie ukryty w weekendy, święta i wykluczone daty."
+
+#: wc-ship-today-notice.php
+msgid "Fetch holidays"
+msgstr "Pobierz święta"
+
+#: wc-ship-today-notice.php
+msgid "Click the button below to manually fetch public holidays from the API. Holidays are also fetched automatically every 4 months."
+msgstr "Kliknij przycisk poniżej, aby ręcznie pobrać święta publiczne z API. Święta są również pobierane automatycznie co 4 miesiące."
+
+#: wc-ship-today-notice.php
+msgid "Fetch holidays now"
+msgstr "Pobierz święta teraz"
+
+#: wc-ship-today-notice.php
+msgid "Holidays updated."
+msgstr "Święta zaktualizowane."
+
+#: wc-ship-today-notice.php
+msgid "Failed to update holidays."
+msgstr "Nie udało się zaktualizować świąt."
+
+#: wc-ship-today-notice.php
+msgid "Every four months"
+msgstr "Co cztery miesiące"
+
+#: wc-ship-today-notice.php
+msgid "Loading..."
+msgstr "Ładowanie..."
+
+#: wc-ship-today-notice.php
+msgid "h"
+msgstr "godz"
+
+#: wc-ship-today-notice.php
+msgid "min"
+msgstr "min"
+
+#: wc-ship-today-notice.php
+msgid "s"
+msgstr "sek"
+
+#: wc-ship-today-notice.php
+msgid "Order within: {countdown} — we will ship today!"
+msgstr "Zamów w ciągu: {countdown} — wyślemy dziś!"
+
+#: wc-ship-today-notice.php
+msgid "We will ship tomorrow."
+msgstr "Wyślemy jutro."
+
+#: wc-ship-today-notice.php
+msgid "We will ship on the next business day."
+msgstr "Wyślemy w najbliższy dzień roboczy."

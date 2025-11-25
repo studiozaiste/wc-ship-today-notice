@@ -9,14 +9,20 @@ Wtyczka WordPress/WooCommerce wyświetlająca dynamiczne powiadomienie z odlicza
 
 ## Funkcjonalności
 
-- **Dynamiczny countdown** — odliczanie w czasie rzeczywistym do godziny granicznej (cutoff time)
-- **Automatyczne pobieranie świąt** — integracja z [OpenHolidays API](https://openholidaysapi.org/) dla automatycznego wykrywania dni wolnych
-- **Konfigurowalne dni wysyłki** — wybór dni tygodnia, w których realizowana jest wysyłka
-- **Wykluczenie dat** — możliwość ręcznego dodania dat, w których wysyłka nie jest realizowana
-- **Trzy komunikaty** — osobne teksty przed cutoff, po cutoff i w dni bez wysyłki
-- **Kompatybilność z WPML** — pełne wsparcie dla tłumaczeń stringów
-- **AJAX rendering** — widget ładowany asynchronicznie (cache-friendly)
-- **Responsywny design** — gotowe style CSS
+- ✅ **Dynamiczny countdown** — odliczanie w czasie rzeczywistym do godziny granicznej
+- ✅ **Różne cutoff times per dzień** — możliwość ustawienia różnych godzin granicznych dla każdego dnia tygodnia
+- ✅ **Automatyczne pobieranie świąt** — integracja z [OpenHolidays API](https://openholidaysapi.org/)
+- ✅ **Lista świąt z możliwością wykluczenia** — po fetch można zaznaczyć które święta ignorować
+- ✅ **Konfigurowalne dni wysyłki** — wybór dni tygodnia, w których realizowana jest wysyłka
+- ✅ **Wykluczenie dat** — textarea do wprowadzenia dat wykluczonych
+- ✅ **Trzy komunikaty z checkboxami** — osobne teksty przed cutoff, po cutoff i w dni bez wysyłki, z możliwością włączenia/wyłączenia
+- ✅ **Ustawienia widoczności widgetu** — zawsze / tylko przed cutoff / X godzin przed cutoff
+- ✅ **Informacja o shortcode** — widoczna na stronie ustawień
+- ✅ **Opisy pól ISO** — wyjaśnienia dla Country/Language ISO codes
+- ✅ **Tłumaczenie polskie** — pełny słownik pl_PL
+- ✅ **Kompatybilność z WPML** — pełne wsparcie dla tłumaczeń stringów
+- ✅ **AJAX rendering** — widget ładowany asynchronicznie (cache-friendly)
+- ✅ **Responsywny design** — gotowe style CSS
 
 ## Instalacja
 
@@ -48,25 +54,32 @@ Umieść shortcode na stronie produktu, w koszyku, w widgetach lub dowolnym inny
 
 | Opcja | Opis |
 |-------|------|
-| **Cutoff time** | Godzina graniczna zamówień (format HH:MM) |
-| **Delivery weekdays** | Dni tygodnia, w których realizowana jest wysyłka |
-| **Excluded dates** | Daty wykluczone z wysyłki (format dd-mm-yyyy, rozdzielone przecinkami) |
+| **Delivery weekdays & cutoff times** | Tabela dni tygodnia z checkboxami i osobnymi godzinami granicznymi dla każdego dnia |
+| **Excluded dates** | Textarea z datami wykluczonymi z wysyłki (format dd-mm-yyyy, jedna na linię lub przecinkami) |
+
+### Widoczność widgetu
+
+| Opcja | Opis |
+|-------|------|
+| **Always visible** | Widget widoczny zawsze |
+| **Only before cutoff time** | Widget ukrywa się po godzinie granicznej |
+| **X hour(s) before cutoff** | Widget pokazuje się tylko określoną liczbę godzin przed cutoff |
 
 ### API świąt publicznych
 
 | Opcja | Opis |
 |-------|------|
-| **Country ISO code** | Dwuliterowy kod kraju (np. PL, DE, CZ) |
+| **Country ISO code** | Dwuliterowy kod kraju (np. PL, DE, CZ) z opisem i linkiem do dokumentacji |
 | **Language ISO code** | Dwuliterowy kod języka dla nazw świąt |
-| **Manual fetch holidays** | Przycisk do ręcznego pobrania świąt |
+| **Fetched holidays** | Lista pobranych świąt z checkboxami do ignorowania wybranych |
 
 ### Teksty frontend
 
 | Opcja | Opis |
 |-------|------|
-| **Text before cutoff** | Komunikat przed godziną graniczną. Dostępny token: `{countdown}` |
-| **Text after cutoff** | Komunikat po przekroczeniu godziny granicznej |
-| **Text when not a shipping day** | Komunikat w dni bez wysyłki (weekendy, święta) |
+| **Text before cutoff** | Komunikat przed godziną graniczną. Token: `{countdown}` |
+| **Text after cutoff** | Komunikat po przekroczeniu godziny granicznej + checkbox aktywacji |
+| **Text when not a shipping day** | Komunikat w dni bez wysyłki + checkbox aktywacji |
 
 ### Przykładowe teksty
 
@@ -92,8 +105,10 @@ wc-ship-today-notice/
 │   │   └── notice.css          # Style widgetu
 │   └── js/
 │       └── notice.js           # Logika countdown
-├── languages/                  # Pliki tłumaczeń (TODO)
-│   └── wc-ship-today-notice-pl_PL.po
+├── languages/
+│   ├── wc-ship-today-notice.pot           # Template tłumaczeń
+│   ├── wc-ship-today-notice-pl_PL.po      # Polskie tłumaczenia (source)
+│   └── wc-ship-today-notice-pl_PL.mo      # Polskie tłumaczenia (compiled)
 └── README.md
 ```
 
@@ -104,10 +119,23 @@ Wtyczka obecnie nie eksponuje dedykowanych hooków. Planowane w przyszłych wers
 ## Wymagania
 
 - WordPress 5.0+
-- WooCommerce 5.0+
+- WooCommerce 5.0+ (zalecane, ale nie wymagane)
 - PHP 7.4+
 
 ## Changelog
+
+### 1.1.0
+- ✅ Różne godziny cutoff dla każdego dnia tygodnia
+- ✅ Excluded dates jako textarea (jedna data per linia)
+- ✅ Opisy dla Country/Language ISO code z linkami do dokumentacji
+- ✅ Lista pobranych świąt z możliwością wykluczenia (ignorowania)
+- ✅ Checkbox aktywacji dla "Text after cutoff"
+- ✅ Checkbox aktywacji dla "Text when not a shipping day"
+- ✅ Ustawienia widoczności widgetu (zawsze / przed cutoff / X godzin przed)
+- ✅ Informacja o shortcode na stronie ustawień
+- ✅ Przeniesienie przycisku "Fetch holidays" na dół strony
+- ✅ Pełne tłumaczenie polskie (pl_PL)
+- ✅ Ulepszone style CSS dla różnych stanów widgetu
 
 ### 1.0.0
 - Pierwsza wersja wtyczki
@@ -118,66 +146,7 @@ Wtyczka obecnie nie eksponuje dedykowanych hooków. Planowane w przyszłych wers
 
 ---
 
-## TODO — Planowane usprawnienia
-
-Poniższa lista zawiera funkcjonalności do zaimplementowania w kolejnych wersjach:
-
-### 🔧 Panel administracyjny (UI/UX)
-
-- [ ] **1. Reorganizacja sekcji "Fetch holidays"**  
-  Przycisk "Fetch holidays now" znajduje się u góry strony, przed formularzem ustawień. Należy przenieść go do sekcji "Public holidays API" lub dodać dedykowaną sekcję.
-
-- [ ] **2. Cutoff time per dzień tygodnia**  
-  Obecnie jest jeden globalny cutoff time. Dodać możliwość ustawienia różnych godzin granicznych dla każdego dnia (np. piątek do 10:00, poniedziałek do 18:00). Propozycja: rozszerzyć tabelę "Delivery weekdays" o kolumnę z inputem `type="time"`.
-
-- [ ] **3. Excluded dates jako textarea**  
-  Zmienić pole "Excluded dates" z `<input type="text">` na `<textarea>` dla lepszej czytelności przy większej liczbie dat. Rozważyć format jedna data per linia.
-
-- [ ] **4. Opisy dla Country/Language ISO code**  
-  Dodać pomocnicze opisy (descriptions) wyjaśniające co to są kody ISO i skąd je wziąć. Przykłady: "PL = Polska", "DE = Niemcy". Link do dokumentacji OpenHolidays API.
-
-- [ ] **5. Lista świąt po fetch z możliwością wykluczenia**  
-  Po kliknięciu "Fetch holidays" wyświetlić tabelę pobranych świąt z checkboxami pozwalającymi wykluczyć wybrane święta (np. niektóre firmy pracują w Święto Trzech Króli).
-
-- [ ] **6. Checkbox aktywacji "Text after cutoff"**  
-  Dodać checkbox włączający/wyłączający wyświetlanie komunikatu po cutoff. Jeśli wyłączony — widget może się ukrywać lub pokazywać inny fallback.
-
-- [ ] **7. Checkbox aktywacji "Text when not a shipping day"**  
-  Analogicznie jak powyżej — checkbox do włączenia/wyłączenia komunikatu w dni bez wysyłki.
-
-- [ ] **8. Ustawienie widoczności widgetu**  
-  Nowa opcja: "Wyświetlaj widget":
-  - Zawsze (cały czas)
-  - Tylko X godzin/minut przed cutoff (np. 1h przed deadlinem)
-  - Nigdy po cutoff
-  
-  Pozwoli to na bardziej precyzyjne sterowanie kiedy widget jest widoczny.
-
-- [ ] **9. Informacja o shortcode na stronie ustawień**  
-  Dodać widoczną sekcję/box informujący jakiego shortcode użyć: `[ship_today_notice]` wraz z przykładami użycia.
-
-### 🌍 Tłumaczenia
-
-- [ ] **10. Dodać słownik polski (pl_PL)**  
-  Utworzyć plik `.po`/`.mo` z polskimi tłumaczeniami wszystkich stringów wtyczki. Lista stringów do przetłumaczenia:
-  - "Ship Today Notice"
-  - "Main settings"
-  - "Cutoff time (HH:MM)"
-  - "Delivery weekdays"
-  - "Excluded dates"
-  - "Public holidays API"
-  - "Country ISO code"
-  - "Language ISO code"
-  - "Manual fetch holidays"
-  - "Frontend texts"
-  - "Text before cutoff"
-  - "Text after cutoff"
-  - "Text when not a shipping day"
-  - "Holidays updated."
-  - "Failed to update holidays."
-  - "Loading..."
-  - Nazwy dni tygodnia
-  - Etykiety countdown (h, min, s)
+## Planowane usprawnienia (TODO)
 
 ### 🚀 Funkcjonalności
 
@@ -196,10 +165,8 @@ Poniższa lista zawiera funkcjonalności do zaimplementowania w kolejnych wersja
 - [ ] **Podgląd na żywo (Live Preview)**  
   W panelu admina pokazać jak będzie wyglądał widget z aktualnymi ustawieniami.
 
-### 🐛 Znane problemy
-
-- Brak walidacji odpowiedzi API przy pobieraniu świąt (tylko sprawdzenie kodu 200)
-- Encoding znaków w komunikacie błędu JS (`â€"` zamiast `—`)
+- [ ] **Automatyczne odświeżanie po cutoff**  
+  Widget automatycznie odświeża treść po minięciu godziny granicznej.
 
 ---
 

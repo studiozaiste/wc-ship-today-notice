@@ -28,7 +28,7 @@
       if (secondsLeft <= 0) {
         clearInterval(interval);
         tokenEl.textContent = formatTime(0, labels);
-        wrapper.classList.remove("wc-ship-today-notice--loading");
+        wrapper.classList.remove("wc-ship-today-notice--loading", "wc-ship-today-notice--before");
         wrapper.classList.add("wc-ship-today-notice--after");
         return;
       }
@@ -38,6 +38,14 @@
   }
 
   function renderNotice(wrapper, data) {
+    // Check if widget should be hidden
+    if (data.shouldHide) {
+      wrapper.style.display = "none";
+      wrapper.classList.remove("wc-ship-today-notice--loading");
+      wrapper.classList.add("wc-ship-today-notice--hidden");
+      return;
+    }
+
     var html = data.html || "";
     var labels = data.labels || { h: "h", m: "min", s: "s" };
 
