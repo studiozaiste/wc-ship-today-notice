@@ -3,7 +3,7 @@
 /**
  * Plugin Name: Powiadomienie o wysyłce dziś
  * Description: Wyświetla powiadomienie "wyślij dziś, jeśli zamówienie zostanie złożone przed upływem terminu". Użycie przez shortcode [ship_today_notice].
- * Version: 1.1.0
+ * Version: 1.2.0
  * Author: MS-M.pl, Studio Zaiste
  * Text Domain: wc-ship-today-notice
  * Domain Path: /languages
@@ -166,6 +166,16 @@ final class WC_Ship_Today_Notice
 
         add_settings_field('visibility_mode', __('Display widget', 'wc-ship-today-notice'), [$this, 'field_visibility_mode'], 'wc-ship-today-notice', 'wc_ship_today_visibility');
 
+        // --- Sekcja: Countdown format ---
+        add_settings_section(
+            'wc_ship_today_countdown',
+            __('Countdown format', 'wc-ship-today-notice'),
+            '__return_false',
+            'wc-ship-today-notice'
+        );
+
+        add_settings_field('countdown_format', __('Time labels', 'wc-ship-today-notice'), [$this, 'field_countdown_format'], 'wc-ship-today-notice', 'wc_ship_today_countdown');
+
         // --- Sekcja: Public holidays API ---
         add_settings_section(
             'wc_ship_today_holidays',
@@ -230,11 +240,17 @@ final class WC_Ship_Today_Notice
         $options['show_not_shipping_day'] = !empty($input['show_not_shipping_day']);
 
         // Visibility settings
-        $allowed_modes = ['always', 'before_cutoff_only', 'hours_before'];
+        $allowed_modes = ['disabled', 'always', 'before_cutoff_only', 'hours_before'];
         $options['visibility_mode'] = in_array($input['visibility_mode'] ?? '', $allowed_modes, true)
             ? $input['visibility_mode']
             : 'always';
         $options['visibility_hours_before'] = max(0, (float) ($input['visibility_hours_before'] ?? 1));
+
+        // Countdown format settings
+        $options['countdown_label_h'] = sanitize_text_field($input['countdown_label_h'] ?? 'h');
+        $options['countdown_label_m'] = sanitize_text_field($input['countdown_label_m'] ?? 'min');
+        $options['countdown_label_s'] = sanitize_text_field($input['countdown_label_s'] ?? 's');
+        $options['countdown_show_seconds'] = !empty($input['countdown_show_seconds']);
 
         return $options;
     }
@@ -312,8 +328,13 @@ final class WC_Ship_Today_Notice
             'show_after_cutoff' => true,
             'show_not_shipping_day' => true,
             // Visibility settings
-            'visibility_mode' => 'always', // 'always', 'before_cutoff_only', 'hours_before'
+            'visibility_mode' => 'always', // 'disabled', 'always', 'before_cutoff_only', 'hours_before'
             'visibility_hours_before' => 1, // hours before cutoff to show widget
+            // Countdown format settings
+            'countdown_label_h' => 'h',
+            'countdown_label_m' => 'min',
+            'countdown_label_s' => 's',
+            'countdown_show_seconds' => true,
         ];
 
         $saved = get_option(self::OPTION_KEY, []);
@@ -509,6 +530,11 @@ final class WC_Ship_Today_Notice
         ?>
         <fieldset>
             <label>
+                <input type="radio" name="<?php echo esc_attr(self::OPTION_KEY); ?>[visibility_mode]" value="disabled" <?php checked($mode, 'disabled'); ?> />
+                <?php esc_html_e('Disabled (widget completely hidden)', 'wc-ship-today-notice'); ?>
+            </label>
+            <br>
+            <label>
                 <input type="radio" name="<?php echo esc_attr(self::OPTION_KEY); ?>[visibility_mode]" value="always" <?php checked($mode, 'always'); ?> />
                 <?php esc_html_e('Always visible', 'wc-ship-today-notice'); ?>
             </label>
@@ -526,6 +552,57 @@ final class WC_Ship_Today_Notice
             </label>
         </fieldset>
         <p class="description"><?php esc_html_e('Control when the widget is displayed to customers.', 'wc-ship-today-notice'); ?></p>
+        <?php
+    }
+
+    /**
+     * Field: Countdown format settings
+     */
+    public function field_countdown_format()
+    {
+        $o = $this->get_options();
+        $label_h = $o['countdown_label_h'] ?? 'h';
+        $label_m = $o['countdown_label_m'] ?? 'min';
+        $label_s = $o['countdown_label_s'] ?? 's';
+        $show_seconds = !empty($o['countdown_show_seconds']);
+        ?>
+        <table class="form-table" style="margin:0;width:auto;">
+            <tr>
+                <td style="padding:5px 10px 5px 0;">
+                    <label><?php esc_html_e('Hours label:', 'wc-ship-today-notice'); ?></label>
+                </td>
+                <td style="padding:5px 10px;">
+                    <input type="text" name="<?php echo esc_attr(self::OPTION_KEY); ?>[countdown_label_h]" value="<?php echo esc_attr($label_h); ?>" style="width:60px" placeholder="h" />
+                </td>
+            </tr>
+            <tr>
+                <td style="padding:5px 10px 5px 0;">
+                    <label><?php esc_html_e('Minutes label:', 'wc-ship-today-notice'); ?></label>
+                </td>
+                <td style="padding:5px 10px;">
+                    <input type="text" name="<?php echo esc_attr(self::OPTION_KEY); ?>[countdown_label_m]" value="<?php echo esc_attr($label_m); ?>" style="width:60px" placeholder="min" />
+                </td>
+            </tr>
+            <tr>
+                <td style="padding:5px 10px 5px 0;">
+                    <label><?php esc_html_e('Seconds label:', 'wc-ship-today-notice'); ?></label>
+                </td>
+                <td style="padding:5px 10px;">
+                    <input type="text" name="<?php echo esc_attr(self::OPTION_KEY); ?>[countdown_label_s]" value="<?php echo esc_attr($label_s); ?>" style="width:60px" placeholder="s" />
+                </td>
+            </tr>
+            <tr>
+                <td colspan="2" style="padding:5px 10px 5px 0;">
+                    <label>
+                        <input type="checkbox" name="<?php echo esc_attr(self::OPTION_KEY); ?>[countdown_show_seconds]" value="1" <?php checked($show_seconds); ?> />
+                        <?php esc_html_e('Show seconds in countdown', 'wc-ship-today-notice'); ?>
+                    </label>
+                </td>
+            </tr>
+        </table>
+        <p class="description">
+            <?php esc_html_e('Examples: "1h 30min 10s" or "01:30" (without seconds). Leave label empty to hide it completely.', 'wc-ship-today-notice'); ?>
+        </p>
         <?php
     }
 
@@ -734,6 +811,16 @@ final class WC_Ship_Today_Notice
 
         $o = $this->get_options();
 
+        // Check if widget is disabled
+        $visibilityMode = $o['visibility_mode'] ?? 'always';
+        if ($visibilityMode === 'disabled') {
+            wp_send_json_success([
+                'shouldHide' => true,
+                'disabled' => true,
+            ]);
+            return;
+        }
+
         $now = new DateTime('now', wp_timezone());
         $todayYmd = $now->format('Y-m-d');
         $weekday = (int) $now->format('N'); // 1..7
@@ -761,7 +848,6 @@ final class WC_Ship_Today_Notice
         $secondsLeft = max(0, $cutoff->getTimestamp() - $now->getTimestamp());
 
         // Visibility logic
-        $visibilityMode = $o['visibility_mode'] ?? 'always';
         $visibilityHours = (float) ($o['visibility_hours_before'] ?? 1);
         $showAfterCutoff = !empty($o['show_after_cutoff']);
         $showNotShippingDay = !empty($o['show_not_shipping_day']);
@@ -795,10 +881,11 @@ final class WC_Ship_Today_Notice
             $text = $this->t('text_not_shipping_day', $o['text_not_shipping_day']);
         }
 
-        // labels for countdown (WPML-translatable)
-        $label_h = $this->t('label_hours', __('h', 'wc-ship-today-notice'));
-        $label_m = $this->t('label_minutes', __('min', 'wc-ship-today-notice'));
-        $label_s = $this->t('label_seconds', __('s', 'wc-ship-today-notice'));
+        // Countdown format labels
+        $label_h = $o['countdown_label_h'] ?? 'h';
+        $label_m = $o['countdown_label_m'] ?? 'min';
+        $label_s = $o['countdown_label_s'] ?? 's';
+        $show_seconds = !empty($o['countdown_show_seconds']);
 
         // return payload
         wp_send_json_success([
@@ -814,6 +901,7 @@ final class WC_Ship_Today_Notice
                 'm' => $label_m,
                 's' => $label_s,
             ],
+            'showSeconds' => $show_seconds,
         ]);
     }
 
@@ -832,13 +920,13 @@ final class WC_Ship_Today_Notice
             'wc-ship-today-notice',
             plugins_url('assets/css/notice.css', __FILE__),
             [],
-            '1.1.0'
+            '1.2.0'
         );
         wp_register_script(
             'wc-ship-today-notice',
             plugins_url('assets/js/notice.js', __FILE__),
             [],
-            '1.1.0',
+            '1.2.0',
             true
         );
 
@@ -859,6 +947,7 @@ final class WC_Ship_Today_Notice
         ob_start();
     ?>
         <div id="<?php echo esc_attr($uid); ?>"
+            style="display:none;"
             class="wc-ship-today-notice wc-ship-today-notice--loading"
             role="status"
             aria-live="polite"

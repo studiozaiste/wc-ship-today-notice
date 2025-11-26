@@ -1,17 +1,12 @@
-# WooCommerce Ship Today Notice - Translation Template
+# WooCommerce Ship Today Notice translation template
 # Copyright (C) 2024 MS-M.pl, Studio Zaiste
 # This file is distributed under the same license as the plugin.
 #
-#, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: WC Ship Today Notice 1.1.0\n"
+"Project-Id-Version: WC Ship Today Notice 1.2.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2024-01-01 00:00+0000\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: \n"
-"Language-Team: \n"
-"Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -38,6 +33,14 @@ msgstr ""
 
 #: wc-ship-today-notice.php
 msgid "Display widget"
+msgstr ""
+
+#: wc-ship-today-notice.php
+msgid "Countdown format"
+msgstr ""
+
+#: wc-ship-today-notice.php
+msgid "Time labels"
 msgstr ""
 
 #: wc-ship-today-notice.php
@@ -173,6 +176,10 @@ msgid "Check holidays to IGNORE them (shipping will be available on these days).
 msgstr ""
 
 #: wc-ship-today-notice.php
+msgid "Disabled (widget completely hidden)"
+msgstr ""
+
+#: wc-ship-today-notice.php
 msgid "Always visible"
 msgstr ""
 
@@ -190,6 +197,26 @@ msgstr ""
 
 #: wc-ship-today-notice.php
 msgid "Control when the widget is displayed to customers."
+msgstr ""
+
+#: wc-ship-today-notice.php
+msgid "Hours label:"
+msgstr ""
+
+#: wc-ship-today-notice.php
+msgid "Minutes label:"
+msgstr ""
+
+#: wc-ship-today-notice.php
+msgid "Seconds label:"
+msgstr ""
+
+#: wc-ship-today-notice.php
+msgid "Show seconds in countdown"
+msgstr ""
+
+#: wc-ship-today-notice.php
+msgid "Examples: \"1h 30min 10s\" or \"01:30\" (without seconds). Leave label empty to hide it completely."
 msgstr ""
 
 #: wc-ship-today-notice.php

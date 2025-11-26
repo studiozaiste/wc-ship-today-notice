@@ -4,7 +4,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: WC Ship Today Notice 1.1.0\n"
+"Project-Id-Version: WC Ship Today Notice 1.2.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2024-01-01 00:00+0000\n"
 "PO-Revision-Date: 2024-01-01 00:00+0000\n"
@@ -39,6 +39,14 @@ msgstr "Widoczność widgetu"
 #: wc-ship-today-notice.php
 msgid "Display widget"
 msgstr "Wyświetlaj widget"
+
+#: wc-ship-today-notice.php
+msgid "Countdown format"
+msgstr "Format odliczania"
+
+#: wc-ship-today-notice.php
+msgid "Time labels"
+msgstr "Etykiety czasu"
 
 #: wc-ship-today-notice.php
 msgid "Public holidays API"
@@ -173,6 +181,10 @@ msgid "Check holidays to IGNORE them (shipping will be available on these days).
 msgstr "Zaznacz święta, aby je ZIGNOROWAĆ (wysyłka będzie dostępna w te dni). Niezaznaczone święta blokują wysyłkę."
 
 #: wc-ship-today-notice.php
+msgid "Disabled (widget completely hidden)"
+msgstr "Wyłączony (widget całkowicie ukryty)"
+
+#: wc-ship-today-notice.php
 msgid "Always visible"
 msgstr "Zawsze widoczny"
 
@@ -191,6 +203,26 @@ msgstr "godzin(y) przed cutoff"
 #: wc-ship-today-notice.php
 msgid "Control when the widget is displayed to customers."
 msgstr "Kontroluj, kiedy widget jest wyświetlany klientom."
+
+#: wc-ship-today-notice.php
+msgid "Hours label:"
+msgstr "Etykieta godzin:"
+
+#: wc-ship-today-notice.php
+msgid "Minutes label:"
+msgstr "Etykieta minut:"
+
+#: wc-ship-today-notice.php
+msgid "Seconds label:"
+msgstr "Etykieta sekund:"
+
+#: wc-ship-today-notice.php
+msgid "Show seconds in countdown"
+msgstr "Pokazuj sekundy w odliczaniu"
+
+#: wc-ship-today-notice.php
+msgid "Examples: \"1h 30min 10s\" or \"01:30\" (without seconds). Leave label empty to hide it completely."
+msgstr "Przykłady: \"1h 30min 10s\" lub \"01:30\" (bez sekund). Pozostaw etykietę pustą, aby całkowicie ją ukryć."
 
 #: wc-ship-today-notice.php
 msgid "Available token: {countdown}"
@@ -242,7 +274,7 @@ msgstr "Ładowanie..."
 
 #: wc-ship-today-notice.php
 msgid "h"
-msgstr "godz"
+msgstr "h"
 
 #: wc-ship-today-notice.php
 msgid "min"
@@ -250,7 +282,7 @@ msgstr "min"
 
 #: wc-ship-today-notice.php
 msgid "s"
-msgstr "sek"
+msgstr "s"
 
 #: wc-ship-today-notice.php
 msgid "Order within: {countdown} — we will ship today!"

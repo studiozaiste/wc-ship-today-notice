@@ -4,42 +4,56 @@
     return n < 10 ? "0" + n : "" + n;
   }
 
-  function formatTime(sec, labels) {
+  function formatTime(sec, labels, showSeconds) {
     var h = Math.floor(sec / 3600);
     var m = Math.floor((sec % 3600) / 60);
     var s = sec % 60;
 
-    return (
-      pad(h) + labels.h + " " +
-      pad(m) + labels.m + " " +
-      pad(s) + labels.s
-    );
+    var parts = [];
+
+    // Hours - show if > 0 or if label is set
+    if (h > 0 || labels.h) {
+      var hStr = labels.h ? (pad(h) + labels.h) : pad(h);
+      parts.push(hStr);
+    }
+
+    // Minutes - always show
+    var mStr = labels.m ? (pad(m) + labels.m) : pad(m);
+    parts.push(mStr);
+
+    // Seconds - only if enabled
+    if (showSeconds) {
+      var sStr = labels.s ? (pad(s) + labels.s) : pad(s);
+      parts.push(sStr);
+    }
+
+    return parts.join(" ");
   }
 
-  function startCountdown(wrapper, secondsLeft, labels) {
+  function startCountdown(wrapper, secondsLeft, labels, showSeconds) {
     var tokenEl = wrapper.querySelector(".wc-ship-today-countdown");
     if (!tokenEl) return;
 
-    tokenEl.textContent = formatTime(secondsLeft, labels);
+    tokenEl.textContent = formatTime(secondsLeft, labels, showSeconds);
 
     var interval = setInterval(function () {
       secondsLeft--;
 
       if (secondsLeft <= 0) {
         clearInterval(interval);
-        tokenEl.textContent = formatTime(0, labels);
+        tokenEl.textContent = formatTime(0, labels, showSeconds);
         wrapper.classList.remove("wc-ship-today-notice--loading", "wc-ship-today-notice--before");
         wrapper.classList.add("wc-ship-today-notice--after");
         return;
       }
 
-      tokenEl.textContent = formatTime(secondsLeft, labels);
+      tokenEl.textContent = formatTime(secondsLeft, labels, showSeconds);
     }, 1000);
   }
 
   function renderNotice(wrapper, data) {
-    // Check if widget should be hidden
-    if (data.shouldHide) {
+    // Check if widget should be hidden or disabled
+    if (data.shouldHide || data.disabled) {
       wrapper.style.display = "none";
       wrapper.classList.remove("wc-ship-today-notice--loading");
       wrapper.classList.add("wc-ship-today-notice--hidden");
@@ -48,6 +62,7 @@
 
     var html = data.html || "";
     var labels = data.labels || { h: "h", m: "min", s: "s" };
+    var showSeconds = data.showSeconds !== false; // default true
 
     // replace token
     html = html.replace(
@@ -60,7 +75,7 @@
 
     // if countdown is relevant (before cutoff + shipping today)
     if (data.shippingPossibleToday && data.beforeCutoff) {
-      startCountdown(wrapper, data.secondsLeft, labels);
+      startCountdown(wrapper, data.secondsLeft, labels, showSeconds);
       wrapper.classList.add("wc-ship-today-notice--before");
     } else {
       wrapper.classList.add("wc-ship-today-notice--after");

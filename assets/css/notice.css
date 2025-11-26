@@ -13,6 +13,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
+  font-size: var(--wc-ship-today-notice-font-size, 13px);
   line-height: 1.2;
 }
 
@@ -25,17 +26,20 @@
 }
 
 .wc-ship-today-notice--before {
+  display: flex !important;
   background: var(--wc-ship-today-notice-before-bg, #fff3b0);
   border-color: var(--wc-ship-today-notice-before-border, #f2c94c);
 }
 
 .wc-ship-today-notice--after {
+  display: flex !important;
   background: var(--wc-ship-today-notice-after-bg, #fff3b0);
   border-color: var(--wc-ship-today-notice-after-border, #f2c94c);
   color: var(--wc-ship-today-notice-after-color, #111);
 }
 
 .wc-ship-today-notice .wc-ship-today-countdown {
+  display: flex !important;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
 }
